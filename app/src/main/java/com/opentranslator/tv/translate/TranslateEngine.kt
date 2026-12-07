@@ -43,11 +43,20 @@ class TranslateEngine(
         if (text.isBlank()) return text
         val offlineFirst = mode == EngineMode.OFFLINE_FIRST || mode == EngineMode.OFFLINE_ONLY
         val onlineFirst = mode == EngineMode.ONLINE_FIRST || mode == EngineMode.ONLINE_ONLY
-        return when {
-            offlineFirst -> tryOffline(text) ?: if (mode == EngineMode.OFFLINE_ONLY) text else tryOnline(text)
-            onlineFirst -> tryOnline(text) ?: if (mode == EngineMode.ONLINE_ONLY) text else tryOffline(text)
-            else -> tryOffline(text) ?: tryOnline(text)
+        if (offlineFirst) {
+            val off: String? = tryOffline(text)
+            if (off != null) return off
+            if (mode == EngineMode.OFFLINE_ONLY) return text
+            return tryOnline(text)
         }
+        if (onlineFirst) {
+            if (mode == EngineMode.ONLINE_ONLY) return tryOnline(text)
+            val off: String? = tryOffline(text)
+            if (off != null) return off
+        }
+        val off: String? = tryOffline(text)
+        if (off != null) return off
+        return tryOnline(text)
     }
 
     private suspend fun tryOffline(text: String): String? = withContext(Dispatchers.IO) {
