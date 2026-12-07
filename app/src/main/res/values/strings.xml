@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI Translator</string>
+    <string name="activate">تفعيل الترجمة</string>
+    <string name="stop">إيقاف الترجمة</string>
+    <string name="allow_screen">السماح بالعرض فوق التطبيقات</string>
+    <string name="browse">تصفح الأفلام والقنوات</string>
+    <string name="source_lang">لغة الصوت</string>
+    <string name="target_lang">لغة الترجمة</string>
+    <string name="engine">محرك الترجمة</string>
+    <string name="live_on">الترجمة المباشرة شغالة</string>
+    <string name="live_off">الترجمة متوقفة</string>
+    <string name="free_trial">تفعيل مجاني — حمّل حزم اللغة مرة واحدة ثم يعمل أوفلاين</string>
+    <string name="no_sub_match">لا يوجد ملف ترجمة يطابق الكلام — الترجمة المباشرة مستمرة</string>
+    <string name="srt_loaded">تم تحميل ملف الترجمة — يعمل أوفلاين بعد الآن</string>
+    <string name="srt_failed">تعذّرت قراءة هذا الملف: تحقق من النت مرة واحدة ثم حاول مجددًا</string>
+    <string name="grant_audio">يلزم إذن الصوت لالتقاط صوت القناة</string>
+    <string name="movies_row">أفلام ومسلسلات قنواتك وحالة ترجمتها</string>
+    <string name="channels_row">القنوات / الآن</string>
+    <string name="control_row">التحكم</string>
+    <string name="settings">الإعدادات واللغة</string>
+    <string name="start_live">بدء الترجمة المباشرة</string>
+</resources>
