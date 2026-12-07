@@ -51,17 +51,17 @@ class TranslateEngine(
     }
 
     private suspend fun tryOffline(text: String): String? = withContext(Dispatchers.IO) {
+        var translator: com.google.mlkit.nl.translate.Translator? = null
         try {
             val options = TranslatorOptions.Builder()
                 .setSourceLanguage(mlkitCode(sourceLang))
                 .setTargetLanguage(mlkitCode(targetLang))
                 .build()
-            val translator = Translation.getClient(options)
+            translator = Translation.getClient(options)
             translator.downloadModelIfNeeded(DownloadConditions.Builder().build()).await()
-            val out = translator.translate(text).await()
-            translator.close()
-            out
+            translator.translate(text).await() ?: text
         } catch (_: Exception) { null }
+        finally { try { translator?.close() } catch (_: Exception) {} }
     }
 
     private suspend fun tryOnline(text: String): String = withContext(Dispatchers.IO) {

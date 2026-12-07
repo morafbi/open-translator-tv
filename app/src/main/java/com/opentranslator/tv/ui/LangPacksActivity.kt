@@ -52,9 +52,10 @@ class LangPacksActivity : AppCompatActivity() {
                 btn.setOnClickListener {
                     btn.isEnabled = false
                     scope.launch {
-                        val ok = VoskModels.download(filesDir, lang) { p ->
+                        val dir = VoskModels.download(filesDir, lang) { p ->
                             btn.text = "جارٍ التحميل… $p%"
                         }
+                        val ok = dir != null
                         btn.text = if (ok) "تم — يعمل أوفلاين ✅" else "فشل التحميل — حاول مجددًا"
                         btn.isEnabled = !ok
                         refresh(box)
