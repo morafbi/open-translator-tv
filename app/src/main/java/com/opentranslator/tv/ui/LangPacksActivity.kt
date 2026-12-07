@@ -5,7 +5,7 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.FragmentActivity
 import com.opentranslator.tv.stt.VoskModels
 import kotlinx.coroutines.*
 
@@ -14,7 +14,7 @@ import kotlinx.coroutines.*
  * - الإنجليزية الخفيفة تُحمّل أول مرة تلقائيًا ثم تعمل أوفلاين.
  * - باقي اللغات متاحة للتحميل أونلاين عند الحاجة وتُحفظ على الجهاز.
  */
-class LangPacksActivity : AppCompatActivity() {
+class LangPacksActivity : FragmentActivity() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 

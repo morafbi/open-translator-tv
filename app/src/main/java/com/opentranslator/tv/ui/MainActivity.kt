@@ -8,11 +8,11 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.Spinner
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.FragmentActivity
 import com.opentranslator.tv.service.TranslatorService
 
 /** واجهة TV بسيطة: اللغة + المحرك + تشغيل/إيقاف. تُبنى عليها واجهة Leanback كاملة لاحقا. */
-class MainActivity : AppCompatActivity() {
+class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
