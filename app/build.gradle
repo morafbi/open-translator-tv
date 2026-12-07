@@ -3,9 +3,11 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+
 android {
     namespace = "com.opentranslator.tv"
     compileSdk = 34
+
 
     defaultConfig {
         applicationId = "com.opentranslator.tv"
@@ -16,7 +18,7 @@ android {
     }
     buildTypes {
         release {
-            isMinifyEnabled = true
+            minifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
@@ -28,21 +30,10 @@ android {
     buildFeatures { viewBinding = true }
 }
 
+
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.leanback:leanback:1.1.0-rc02") // واجهة TV
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.4")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
-
-    // ترجمة أوفلاين (ML Kit) — حمّل حزم اللغات عند أول تشغيل
-    implementation("com.google.mlkit:translate:17.0.3")
-    // OCR اختياري للترجمة من الصورة/البانر
-    implementation("com.google.mlkit:text-recognition:16.0.1")
-
-    // STT أوفلاين: Vosk (ضيف ملف aar/maven الخاص به عند البناء)
-    // implementation("com.alphacephei:vosk-android:0.3.47")
-    // بديل Sherpa-ONNX يضاف كمكتبة native حسب معمارية الرسيفر (arm64-v8a)
-}
