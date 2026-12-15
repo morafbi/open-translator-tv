@@ -32,7 +32,7 @@
             android:name=".ui.BrowseActivity"
             android:exported="true" />
         <activity
-            android:name=".ui.LangPacksActivity"
+            android:name=".ui.SettingsActivity"
             android:exported="true" />
 
         <service

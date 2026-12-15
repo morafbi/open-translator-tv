@@ -55,5 +55,21 @@
 - `epg/EpgManager.kt`: تحميل XMLTV وعرض برنامج الآن/التالي.
 - `subtitle/SubtitleOverlay.kt`: نافذة الترجمة العائمة + مزامنة SRT.
 
+
+## الربط الكامل (v1.1)
+- **الصوت**: `MainActivity` تطلب صلاحية `MediaProjection` ثم تمرّر النتيجة للخدمة، والخدمة تبني
+  `AudioPlaybackCaptureConfiguration` + `AudioRecord` في حلقة قراءة وتُغذّي Vosk مباشرة.
+- **الإعدادات**: شاشة `ui/SettingsActivity.kt` جديدة، و**حزم اللغات الـ15 داخلها**
+  (تحميل/حذف/حالة/المساحة المستخدمة) — لم تعد شاشة منفصلة.
+- **الإعدادات المحفوظة**: `data/Prefs.kt` (لغة الصوت، لغة الترجمة، الوضع، رابط LibreTranslate).
+- **صلاحيات**: عرض فوق التطبيقات + ميكروفون + إشعارات (طلب تلقائي عند التشغيل).
+
+### مسار التشغيل
+```
+تفعيل الترجمة ← فحص Overlay ← إذن الميكروفون ← MediaProjection
+      → TranslatorService (Foreground, type=mediaProjection|microphone)
+      → AudioRecord(AudioPlaybackCapture 16kHz mono) → Vosk → ML Kit/Libre → Overlay
+```
+
 ## رخصة
 MIT — كود أصلي 100%، لا يحتوي أي كود أو مفتاح من أي برنامج مغلق.
