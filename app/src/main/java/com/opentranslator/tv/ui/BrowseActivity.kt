@@ -16,6 +16,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import com.opentranslator.tv.epg.EpgManager
 import com.opentranslator.tv.subtitle.MoraSubtitleSource
+import com.opentranslator.tv.subtitle.MyServerSubtitleSource
 import kotlinx.coroutines.*
 
 /**
@@ -64,6 +65,15 @@ class BrowseActivity : FragmentActivity() {
                 val movies = ArrayObjectAdapter(CardPresenter())
                 index.take(100).forEach { movies.add(it) }
                 root.add(ListRow(HeaderItem("أفلام ومسلسلات قنواتك وحالة ترجمتها (${index.size})"), movies))
+
+                // تراجم سيرفرك الخاص (المحمي بيوزر وباسورد من الإعدادات)
+                val mine = MyServerSubtitleSource.listFiles(requireContext())
+                if (mine.isNotEmpty()) {
+                    val myAdapter = ArrayObjectAdapter(CardPresenter())
+                    mine.take(100).forEach { myAdapter.add(it.name) }
+                    root.add(ListRow(HeaderItem("🎬 تراجم سيرفري (${mine.size})"), myAdapter))
+                    adapter = root
+                }
 
                 val epgRow = ArrayObjectAdapter(CardPresenter())
                 val prog = EpgManager.fetchNow(EpgManager.DEFAULT_EPG_URLS.first(), "demo")

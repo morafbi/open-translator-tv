@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.provider.Settings
+import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.widget.ArrayAdapter
@@ -88,12 +89,40 @@ class SettingsActivity : FragmentActivity() {
         root.addView(label("رابط LibreTranslate"))
         root.addView(libre)
 
+        // ---------- سيرفر التراجم الخاص ----------
+        root.addView(section("سيرفر التراجم الخاص"))
+        val serverUrl = EditText(this).apply {
+            setText(Prefs.serverUrl(this@SettingsActivity))
+            hint = Prefs.DEFAULT_SERVER_URL
+            setSingleLine(true)
+        }
+        root.addView(label("رابط السيرفر"))
+        root.addView(serverUrl)
+        val serverUser = EditText(this).apply {
+            setText(Prefs.serverUser(this@SettingsActivity))
+            hint = "يوزر السيرفر"
+            setSingleLine(true)
+        }
+        root.addView(label("يوزر السيرفر"))
+        root.addView(serverUser)
+        val serverPass = EditText(this).apply {
+            setText(Prefs.serverPass(this@SettingsActivity))
+            hint = "باسورد السيرفر"
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            setSingleLine(true)
+        }
+        root.addView(label("باسورد السيرفر"))
+        root.addView(serverPass)
+
         val save = Button(this).apply { text = "حفظ" }
         save.setOnClickListener {
             Prefs.put(this, Prefs.K_SRC, codes[srcSpin.selectedItemPosition])
             Prefs.put(this, Prefs.K_DST, codes[dstSpin.selectedItemPosition])
             Prefs.put(this, Prefs.K_MODE, modes[modeSpin.selectedItemPosition])
             Prefs.put(this, Prefs.K_LIBRE, libre.text.toString().trim().ifEmpty { Prefs.DEFAULT_LIBRE })
+            Prefs.put(this, Prefs.K_SERVER_URL, serverUrl.text.toString().trim().ifEmpty { Prefs.DEFAULT_SERVER_URL })
+            Prefs.put(this, Prefs.K_SERVER_USER, serverUser.text.toString().trim())
+            Prefs.put(this, Prefs.K_SERVER_PASS, serverPass.text.toString().trim())
             Toast.makeText(this, "تم الحفظ", Toast.LENGTH_SHORT).show()
         }
         root.addView(save)
