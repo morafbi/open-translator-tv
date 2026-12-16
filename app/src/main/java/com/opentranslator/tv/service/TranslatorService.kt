@@ -18,7 +18,6 @@ import com.opentranslator.tv.stt.SpeechListener
 import com.opentranslator.tv.stt.SpeechManager
 import com.opentranslator.tv.stt.VoskBinder
 import com.opentranslator.tv.subtitle.MoraSubtitleSource
-import com.opentranslator.tv.subtitle.MyServerSubtitleSource
 import com.opentranslator.tv.subtitle.SrtEntry
 import com.opentranslator.tv.subtitle.SrtParser
 import com.opentranslator.tv.subtitle.SubtitleOverlay
@@ -127,9 +126,7 @@ class TranslatorService : Service() {
         // 2) ربط ملف Mora (SRT)
         intent?.getStringExtra("mora_file")?.let { file ->
             scope.launch {
-                // الأول سيرفرك الخاص بأحدث نسخة، ولو مش متاح يرجع لمصدر Mora
-                val f = MyServerSubtitleSource.downloadFresh(applicationContext, cacheDir, file)
-                    ?: MoraSubtitleSource.getSrt(cacheDir, file)
+                val f = MoraSubtitleSource.getSrt(cacheDir, file)
                 if (f != null) {
                     srtEntries = SrtParser.parse(f.readText())
                     playStartMs = System.currentTimeMillis()
